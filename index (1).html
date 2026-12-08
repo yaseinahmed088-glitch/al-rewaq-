@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرواق | الصف الأول الثانوي الأزهري</title>
+<style>
+:root{--navy:#101d36;--navy2:#192b4d;--gold:#d7ad58;--paper:#f5f6fa;--ink:#18243a;--muted:#68758a;--line:#e4e8ef}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(130deg,var(--navy),#263d65);color:white;padding:26px 18px 34px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;color:#f1ce83}.tag{font-size:13px;color:#dbe4f5}
+.hero{padding:25px 0 4px}.hero h1{font-size:27px;margin:0 0 9px}.hero p{margin:0;color:#d9e2f1;line-height:1.8}
+main{padding:22px 0 48px}.notice{background:#fff8e9;border:1px solid #f0dfb9;padding:13px 15px;border-radius:13px;color:#745a27;line-height:1.8;margin-bottom:20px;font-size:14px}
+h2{font-size:20px;margin:22px 0 13px}.group-title{font-size:15px;color:var(--muted);margin:20px 0 10px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.subject{border:1px solid var(--line);background:white;border-radius:15px;padding:16px;text-align:right;cursor:pointer;transition:.15s;min-height:88px}
+.subject:hover,.subject.active{border-color:var(--gold);box-shadow:0 5px 18px #17294b12;transform:translateY(-1px)}
+.subject b{display:block;font-size:15px;margin-bottom:7px}.subject small{color:var(--muted)}
+.panel{margin-top:22px;background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:none}
+.panel.show{display:block}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-head h2{margin:0}.back{border:0;background:#eef1f6;color:var(--navy);padding:9px 13px;border-radius:10px;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.tab{border:1px solid var(--line);background:#f7f8fb;padding:10px 15px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.content{border:1px dashed #cbd3df;border-radius:14px;padding:17px;min-height:150px}
+.upload-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+input[type=file]{max-width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+button.primary{background:var(--gold);border:0;color:#241b0c;font-weight:bold;padding:11px 16px;border-radius:10px;cursor:pointer}
+.hint{color:var(--muted);font-size:13px;line-height:1.8}
+.items{display:grid;gap:10px;margin-top:14px}.item{padding:12px;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.item a{color:#1e4c8d}.empty{color:var(--muted);padding:14px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.hero h1{font-size:23px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">الرواق</div><div class="tag">منصتك التعليمية • الصف الأول الثانوي الأزهري</div></div>
+ <div class="hero"><h1>أهلاً بك في الرواق</h1><p>اختر المادة، ثم انتقل إلى الفيديوهات أو الملفات أو الاختبارات.</p></div>
+</div></header>
+<main class="wrap">
+ <div class="notice"><b>نسخة تجريبية:</b> تقدر تختار ملفات من جهازك وتشوفها داخل الصفحة. الحفظ والرفع الدائم للطلاب على الإنترنت يحتاجان استضافة وقاعدة بيانات ولوحة مدير آمنة.</div>
+ <h2>مواد الصف الأول الثانوي الأزهري</h2>
+ <div class="group-title">المواد الشرعية</div>
+ <div class="grid" id="sharia"></div>
+ <div class="group-title">المواد العربية</div>
+ <div class="grid" id="arabic"></div>
+ <div class="group-title">المواد الثقافية</div>
+ <div class="grid" id="culture"></div>
+ <div class="group-title">مواد لا تضاف للمجموع</div>
+ <div class="grid" id="other"></div>
+ <section class="panel" id="panel">
+  <div class="panel-head"><h2 id="subjectTitle">المادة</h2><button class="back" id="back">رجوع للمواد</button></div>
+  <div class="tabs">
+   <button class="tab active" data-tab="videos">▶ الفيديوهات</button>
+   <button class="tab" data-tab="files">▤ الملفات</button>
+   <button class="tab" data-tab="tests">✓ الاختبارات</button>
+  </div>
+  <div class="content" id="content"></div>
+ </section>
+</main>
+<footer>الرواق © منصة تعليمية تجريبية</footer>
+<script>
+const groups={
+ sharia:["القرآن الكريم","التوحيد والمنطق القديم","التفسير وعلوم القرآن","الحديث وعلومه","الفقه","الثقافة الإسلامية"],
+ arabic:["النحو","الصرف","البلاغة","الأدب وفنون الكتابة (النصوص والمطالعة والإنشاء)"],
+ culture:["العلوم المتكاملة","التاريخ المصري","الرياضيات","الفلسفة والمنطق","اللغة الأجنبية الأولى"],
+ other:["البرمجة والذكاء الاصطناعي","اللغة الأجنبية الثانية"]
+};
+const panel=document.getElementById('panel'), title=document.getElementById('subjectTitle'), content=document.getElementById('content');
+let currentSubject='', currentTab='videos';
+Object.entries(groups).forEach(([group,names])=>names.forEach(name=>{
+ const b=document.createElement('button');b.className='subject';b.innerHTML='<b>'+name+'</b><small>اضغط لفتح المادة</small>';
+ b.onclick=()=>openSubject(name);document.getElementById(group).appendChild(b);
+}));
+function openSubject(name){currentSubject=name;title.textContent=name;panel.classList.add('show');panel.scrollIntoView({behavior:'smooth',block:'start'});showTab(currentTab);}
+document.getElementById('back').onclick=()=>panel.classList.remove('show');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+function showTab(tab){
+ currentTab=tab;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+ const isVideo=tab==='videos', isFile=tab==='files', label=isVideo?'فيديو':isFile?'ملف PDF أو مستند':'ملف اختبار';
+ const accept=isVideo?'video/*':isFile?'.pdf,.doc,.docx,.ppt,.pptx':' .pdf,.doc,.docx';
+ content.innerHTML=`<b>${isVideo?'فيديوهات المادة':isFile?'ملفات المادة':'اختبارات المادة'}</b>
+ <p class="hint">${isVideo?'اختَر فيديو من جهازك لمعاينته هنا.':isFile?'اختَر مذكرة أو ملف PDF لفتحه من جهازك.':'يمكنك اختيار ملف اختبار لعرضه.'}</p>
+ <div class="upload-row"><input id="picker" type="file" accept="${accept}"><button class="primary" id="preview">اختيار وعرض ${label}</button></div>
+ <div class="hint">المعاينة محلية على هذا الجهاز فقط، ولا يتم إرسال الملف أو حفظه على خادم.</div>
+ <div id="previewArea"></div>`;
+ document.getElementById('preview').onclick=()=>{
+  const f=document.getElementById('picker').files[0], area=document.getElementById('previewArea');
+  if(!f){area.innerHTML='<p class="hint">اختار الملف الأول.</p>';return;}
+  const url=URL.createObjectURL(f);let view='';
+  if(isVideo && f.type.startsWith('video/')) view=`<video controls style="width:100%;max-height:420px;margin-top:14px;border-radius:12px" src="${url}"></video>`;
+  else if(f.type==='application/pdf') view=`<iframe title="معاينة الملف" src="${url}" style="width:100%;height:480px;border:1px solid #ddd;border-radius:10px;margin-top:14px"></iframe>`;
+  else view=`<p class="item">تم اختيار: ${escapeHtml(f.name)} <a href="${url}" download="${escapeHtml(f.name)}">فتح / حفظ الملف</a></p>`;
+  area.innerHTML=view;
+ };
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
