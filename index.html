@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c45">
+  <title>الرواق | منصتك التعليمية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="الرواق - الرئيسية">
+    <span class="brand-mark">ر</span>
+    <span><strong>الرواق</strong><small>طريقك نحو التفوق</small></span>
+  </a>
+  <button class="menu-button" id="menuButton" aria-label="فتح القائمة">☰</button>
+  <nav id="mainNav">
+    <a href="#grades">الصفوف الدراسية</a>
+    <a href="#about">عن المنصة</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">منصة تعليمية للمرحلة الثانوية الأزهرية</span>
+      <h1>ابدأ رحلتك مع <em>الرواق</em></h1>
+      <p>شرح منظم، ملفات تعليمية، واختبارات تساعدك تتابع مستواك خطوة بخطوة.</p>
+      <a class="gold-button" href="#grades">اختر صفك الدراسي <span>←</span></a>
+    </div>
+    <div class="hero-emblem" aria-hidden="true">
+      <div class="emblem-circle"><span>ر</span></div>
+      <p>العلم طريق التميز</p>
+    </div>
+  </section>
+
+  <section class="section" id="grades">
+    <div class="section-heading">
+      <div><span class="eyebrow">ابدأ من هنا</span><h2>الصفوف الدراسية</h2></div>
+      <p>اختر الصف لعرض مواده التعليمية.</p>
+    </div>
+    <div class="grade-grid">
+      <button class="grade-card active" data-grade="1">
+        <span class="grade-number">01</span><span class="grade-title">الصف الأول الثانوي</span>
+        <span class="grade-subtitle">الثانوي الأزهري</span><span class="card-arrow">←</span>
+      </button>
+      <button class="grade-card" data-grade="2">
+        <span class="grade-number">02</span><span class="grade-title">الصف الثاني الثانوي</span>
+        <span class="grade-subtitle">سيُضاف المحتوى لاحقًا</span><span class="card-arrow">←</span>
+      </button>
+      <button class="grade-card" data-grade="3">
+        <span class="grade-number">03</span><span class="grade-title">الصف الثالث الثانوي</span>
+        <span class="grade-subtitle">سيُضاف المحتوى لاحقًا</span><span class="card-arrow">←</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section materials-section" id="materials">
+    <div class="section-heading">
+      <div><span class="eyebrow" id="gradeEyebrow">الصف الأول الثانوي الأزهري</span><h2>المواد الدراسية</h2></div>
+      <p id="materialsHint">اختر مادة لعرض أقسامها.</p>
+    </div>
+    <div id="materialsGrid" class="materials-grid"></div>
+    <div id="subjectPanel" class="subject-panel" hidden>
+      <div class="panel-heading">
+        <div><span class="eyebrow">محتوى المادة</span><h3 id="selectedSubject"></h3></div>
+        <button class="close-panel" id="closePanel" aria-label="إغلاق">×</button>
+      </div>
+      <div class="resource-grid">
+        <button class="resource-card" data-kind="videos"><span class="resource-icon">▶</span><strong>الفيديوهات</strong><small>محاضرات الشرح</small></button>
+        <button class="resource-card" data-kind="files"><span class="resource-icon">▤</span><strong>الملفات</strong><small>مذكرات وملفات PDF</small></button>
+        <button class="resource-card" data-kind="tests"><span class="resource-icon">✓</span><strong>الاختبارات</strong><small>تدريبات وامتحانات</small></button>
+      </div>
+      <p class="empty-note" id="resourceNote">لم تتم إضافة محتوى لهذه المادة بعد. سيظهر المحتوى هنا عند رفعه من لوحة الإدارة.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-icon">✦</div>
+    <div><h2>كل مادة في مكانها</h2><p>الرواق ينظم الشرح والملفات والاختبارات داخل كل مادة، لتصل إلى ما تحتاجه بسهولة.</p></div>
+  </section>
+</main>
+
+<footer><span>© <span id="year"></span> الرواق</span><span>منصة تعليمية قيد التطوير</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
